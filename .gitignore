@@ -1,0 +1,6 @@
+# Veri dosyaları repoda tutulmuyor (data/README.md)
+data/*.csv
+data/processed/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc

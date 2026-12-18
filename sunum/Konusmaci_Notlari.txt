@@ -1,0 +1,55 @@
+Diyabet Risk Tahmini – Konuşmacı notları
+
+Slayt 1 – Diyabet Risk Tahmini
+Açılış: Bu projede, kan testi gerektirmeyen 21 anket sorusundan bir kişinin diyabetli olup olmadığını tahmin eden bir model geliştirdik. İki ana mesajımız var: modelimiz sızıntısız ve dürüst biçimde değerlendirildi; literatürdeki çok yüksek skorların nedenini de kendi verimizde gösterdik.
+
+Slayt 2 – Kan testinden önce ucuz bir ön tarama
+Diyabet hem yaygın hem de çoğu zaman fark edilmeyen bir hastalık. Teşhis kan testi gerektiriyor. Biz "kimi teste yönlendirelim" sorusuna, yalnızca anket cevaplarıyla ucuz bir cevap arıyoruz. Vurgu: amacımız teşhis değil, tarama. Dört araştırma sorusu sunumun geri kalanının iskeleti.
+
+Slayt 3 – 253.680 kişi, 21 özellik, eksik değer yok
+Veri, CDC'nin 2015 telefon anketi. Her satır bir kişi. Asıl zorluk dengesizlik: her 1 diyabetliye 6,2 sağlıklı düşüyor, bu yüzden herkese sağlıklı diyen bir model bile yüzde 86 doğruluk alıyor. Bu nedenle accuracy yerine ROC-AUC ve recall kullandık. Özelliklerin hepsi anket sorusu; hiçbiri kan değeri değil.
+
+Slayt 4 – En güçlü sinyaller: genel sağlık, BMI, yaş
+EDA'dan üç net gradyan çıktı: genel sağlık algısı, BMI ve yaş arttıkça risk belirgin artıyor; gelir arttıkça azalıyor. Ama hedefle en yüksek korelasyon bile 0,29, yani tek bir değişkenle tahmin yapılamaz. Ters ilişki örneği önemli: ağır alkol tüketenlerde diyabet daha az görünüyor; bu, anketin kesitsel yapısından gelen bir yanlılık, nedensellik değil.
+
+Slayt 5 – Test seti kilitlendi, işlemler pipeline içinde
+Puanın en çok geldiği bölüm burası; ne yaptığımızdan çok neden yaptığımızı anlatın. Test seti en başta ayrıldı ve hiç dokunulmadı. Kırpma, ölçekleme ve dengeleme yalnızca eğitim verisinden öğreniliyor; bunların hepsi tek bir pipeline içinde olduğu için çapraz doğrulamada da sızıntı olmuyor. Hazır 50/50 dosyasının dörtte birinin test setimizle aynı olduğunu bulduk; o dosyayı doğrudan kullanan çalışmalar bu riski taşıyor.
+
+Slayt 6 – 7 algoritma, 4 dengeleme yöntemi, 3 aşama
+Yedi algoritmayı dört dengeleme yöntemiyle denedik: dengeleme yok, sınıf ağırlığı, undersampling ve SMOTENC. Bütün seçimler yalnızca eğitim setinde, 5 katlı çapraz doğrulamayla yapıldı. Test seti en sonda tek bir kez açıldı; böylece test skoru, modelin gerçekte yeni insanlarda ne yapacağının dürüst bir tahmini.
+
+Slayt 7 – Dengeleme AUC’yi değil, kararları değiştiriyor
+Sunumun en öğretici grafiği. Sol panelde noktalar üst üste: dengeleme ROC-AUC'yi değiştirmiyor. Sağ panelde recall 0,17'den 0,79'a fırlıyor. Dengelemesiz modelimizin recall'u, literatürde Kutlu ve arkadaşlarının 2024'te bildirdiği 0,170 ile birebir aynı. SMOTENC her modelde en kötü sonucu verdi; sınıf ağırlığı aynı faydayı veri eklemeden ve atmadan sağlıyor.
+
+Slayt 8 – Final model: ayarlı LightGBM
+Ayarlı LightGBM ve XGBoost başa baş; LightGBM her metrikte çok az önde olduğu için final model. CV ile test skorunun bu kadar yakın olması, seçimlerimizin yeni veriye taşındığını gösteriyor. Önemli bulgu: çok daha basit ve yorumlanabilir Lojistik Regresyon yalnızca 0,005 geride. Hiperparametre ayarı her modele yalnızca 0,001 ile 0,002 kazandırdı.
+
+Slayt 9 – Üç kişiden birine test, hastaların %79’u
+Pratikte anlamı: herkese test yapmak yerine kabaca üç kişiden birini teste yönlendirerek hastaların yüzde 79'unu yakalıyoruz. Riskli denen grupta diyabet oranı yüzde 31; genel nüfusta yüzde 14. Yani model riski 2,2 kat yoğunlaştırıyor. Accuracy'nin yüzde 72'de kalması bilinçli bir takas: yüzde 86 accuracy veren dengelemesiz model hastaların yüzde 83'ünü kaçırıyordu.
+
+Slayt 10 – Eşik seçimi bir politika kararı
+Eşiği düşürürsek daha çok hasta yakalarız ama daha çok kişiyi teste göndeririz; yükseltirsek tersi. Hangi eşiğin seçileceği teknik değil, kaynak ve politika kararı. F1 sorusu gelirse: F1'i düşük tutan şey, test setinde hastaların yalnızca yüzde 14 olması. Sağlıklılar 6 kat fazla olduğu için küçük bir yanlış alarm oranı bile precision'ı düşürüyor. Aynı model, hasta oranı yüzde 50 olan dengeli bir test setinde F1 = 0,76 veriyor.
+
+Slayt 11 – İlk 5 değişken tahminin %73’ünü belirliyor
+SHAP, her değişkenin her tahmine ne kadar katkı yaptığını ölçüyor. Modelin en çok baktığı ilk beş değişken tahminin yüzde 73'ünü belirliyor ve bunlar tıbben beklediğimiz risk faktörleri; sıralama literatürle de örtüşüyor. Gelir değişkeni yüzde 5 katkı yapıyor; etik açıdan tartışılabilir ama gerçek bir risk farkını yansıtıyor. Alkol ve ruh sağlığındaki ters yön, EDA'da gördüğümüz anket yanlılığıyla tutarlı.
+
+Slayt 12 – Aynı koşullarda literatürle aynı yerdeyiz
+Literatürle karşılaştırma 20 puanlık kriter; burada zaman ayırın. Aynı koşullarda karşılaştırılabilen bütün çalışmalarla ya aynı yerdeyiz ya da biraz üstündeyiz. Kutlu ve arkadaşlarının dengelemesiz sonucunu birebir tekrar ürettik; bu, pipeline'ımızın doğru çalıştığının da kanıtı. Sorun yalnızca son satırdaki 0,90 üstü skorlarda; bir sonraki slayt bunu açıklıyor.
+
+Slayt 13 – 0,97 nereden geliyor? Kendi verimizde denedik
+Sınav benzetmesi: doğru yöntemde sınav soruları en başta kasaya kilitlenir. Sızıntılı yöntemde önce çalışma sorularının hafif değiştirilmiş kopyaları üretilir, sonra hepsi karıştırılıp bir kısmı sınav yapılır; öğrenci 95 alır ama gerçek bir sınavda yine 80 alır. Islam ve arkadaşlarının karışıklık matrisine göre test setinde 38.862 diyabetli var; oysa veri setinin tamamında 35.346 diyabetli bulunuyor. Bu ancak test setinde yapay örnekler varsa mümkün. Makale işlem sırasını açıkça yazmadığı için bunu "metodolojik risk" olarak sunun, "makale yanlış" olarak değil.
+
+Slayt 14 – Dört ek soru, dört net cevap
+Dört ek deneyin her biri bir soruyu kapatıyor. Ayar küçük kazanç sağladı; sınır verinin kendisinde. Hazır 50/50 dosyası avantaj getirmiyor. Tekrar eden satırları silince skor 0,008 düşüyor; bu, ana skorumuzdaki iyimserlik payı ve bunu açıkça raporluyoruz. Özellik mühendisliği katkı sağlamadı; negatif sonuçları da raporlamak bilimsel dürüstlüğün parçası.
+
+Slayt 15 – Model bir web uygulamasında çalışıyor
+Modeli kullanılabilir hale getirdik: Streamlit ile kurulan uygulamada kişi 21 soruyu cevaplıyor ve risk olasılığını görüyor. Kenar çubuğundaki eşik ayarı, test setindeki sonuçlara göre o eşikte kaç kişinin teste yönlendirileceğini ve hastaların yüzde kaçının yakalanacağını canlı gösteriyor. Sağdaki açıklama, LightGBM'in SHAP değerleriyle bu kişinin riskini neyin artırıp azalttığını söylüyor. Örnekteki kişide BMI 34, tansiyon ve kolesterol riski artırıyor. Canlı demo yapacaksanız: streamlit run app.py.
+
+Slayt 16 – sonuc
+Dört araştırma sorusunun cevabı: en iyi algoritma LightGBM ama basit bir modelle fark çok küçük; dengeleme için sınıf ağırlığı en iyisi; en güçlü risk faktörleri tıbben beklenen faktörler; literatürle aynı koşullarda aynı seviyedeyiz. Ana mesaj: skorumuz düşük değil, dürüst.
+
+Slayt 17 – Modelin sınırları ve sonraki adımlar
+Kısıtları kendimiz söylersek hocanın sormasına gerek kalmaz. En önemlisi: model bir tarama aracı, tanı aracı değil. Gelecek çalışmalarda en doğal adım, prediyabeti de risk sayan bir versiyon ve daha yeni yıllarla dış doğrulama.
+
+Slayt 18 – Sorularınız?
+Kapanış. Soru gelirse en olası sorular: neden accuracy yüzde 72, neden F1 düşük, neden SMOTE yerine sınıf ağırlığı, LR bu kadar yakınsa neden LightGBM, gelir değişkeni etik mi. Cevaplar 8, 10, 7 ve 11. slaytlarda.

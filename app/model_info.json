@@ -1,0 +1,123 @@
+{
+ "model": "LightGBM (sınıf ağırlıklı, ayarlı)",
+ "egitim_satiri": 202944,
+ "test_satiri": 50736,
+ "test_roc_auc": 0.8280078914734856,
+ "genel_diyabet_orani": 0.13932907600126143,
+ "esik_tablosu": [
+  {
+   "esik": 0.05,
+   "teste_yonlendirilen": 0.853319142226427,
+   "recall": 0.9958975809874098,
+   "precision": 0.16260913752483022
+  },
+  {
+   "esik": 0.1,
+   "teste_yonlendirilen": 0.7547106590980763,
+   "recall": 0.9852878766445041,
+   "precision": 0.18189652921051944
+  },
+  {
+   "esik": 0.15,
+   "teste_yonlendirilen": 0.6846814884894356,
+   "recall": 0.9719903805347291,
+   "precision": 0.1977949219874489
+  },
+  {
+   "esik": 0.2,
+   "teste_yonlendirilen": 0.6271483759066541,
+   "recall": 0.9562880181072287,
+   "precision": 0.21245167981394764
+  },
+  {
+   "esik": 0.25,
+   "teste_yonlendirilen": 0.5772824030274362,
+   "recall": 0.939736879332296,
+   "precision": 0.2268086995117621
+  },
+  {
+   "esik": 0.3,
+   "teste_yonlendirilen": 0.5297421948912016,
+   "recall": 0.9189418588202009,
+   "precision": 0.24169364140343044
+  },
+  {
+   "esik": 0.35,
+   "teste_yonlendirilen": 0.486656417533901,
+   "recall": 0.8982883010326779,
+   "precision": 0.2571787290915718
+  },
+  {
+   "esik": 0.4,
+   "teste_yonlendirilen": 0.44402396720277515,
+   "recall": 0.8677323525251096,
+   "precision": 0.2722833806818182
+  },
+  {
+   "esik": 0.45,
+   "teste_yonlendirilen": 0.402160201829076,
+   "recall": 0.8332154477295233,
+   "precision": 0.28866888845324445
+  },
+  {
+   "esik": 0.5,
+   "teste_yonlendirilen": 0.35960659098076314,
+   "recall": 0.7940302730230584,
+   "precision": 0.3076459303918882
+  },
+  {
+   "esik": 0.55,
+   "teste_yonlendirilen": 0.3159492273730684,
+   "recall": 0.7436695430753997,
+   "precision": 0.32794759825327513
+  },
+  {
+   "esik": 0.6,
+   "teste_yonlendirilen": 0.2725480920845159,
+   "recall": 0.6873673786957136,
+   "precision": 0.35138848712756726
+  },
+  {
+   "esik": 0.65,
+   "teste_yonlendirilen": 0.22857537054556923,
+   "recall": 0.620455509973122,
+   "precision": 0.3782012589462792
+  },
+  {
+   "esik": 0.7,
+   "teste_yonlendirilen": 0.18204036581520025,
+   "recall": 0.5316169189418588,
+   "precision": 0.4068860978778692
+  },
+  {
+   "esik": 0.75,
+   "teste_yonlendirilen": 0.1350126143172501,
+   "recall": 0.430471070872825,
+   "precision": 0.44423357664233576
+  },
+  {
+   "esik": 0.8,
+   "teste_yonlendirilen": 0.08942368338063703,
+   "recall": 0.31319847220257463,
+   "precision": 0.4879876570420983
+  },
+  {
+   "esik": 0.85,
+   "teste_yonlendirilen": 0.04612109744560076,
+   "recall": 0.1807893620031122,
+   "precision": 0.5461538461538461
+  },
+  {
+   "esik": 0.9,
+   "teste_yonlendirilen": 0.013501261431725009,
+   "recall": 0.06210213608714104,
+   "precision": 0.6408759124087591
+  },
+  {
+   "esik": 0.95,
+   "teste_yonlendirilen": 0.000315357931251971,
+   "recall": 0.0018390154194369783,
+   "precision": 0.8125
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+﻿,Açıklama,mean,std,min,50%,max,Diyabet=0 ort.,Diyabet=1 ort.
+HighBP,Yüksek tansiyon (0/1),0.43,0.49,0.0,0.0,1.0,0.38,0.75
+HighChol,Yüksek kolesterol (0/1),0.42,0.49,0.0,0.0,1.0,0.38,0.67
+CholCheck,Son 5 yılda kolesterol ölçümü (0/1),0.96,0.19,0.0,1.0,1.0,0.96,0.99
+BMI,Vücut kitle indeksi (sayısal),28.38,6.61,12.0,27.0,98.0,27.81,31.94
+Smoker,Hayatı boyunca ≥100 sigara (0/1),0.44,0.5,0.0,0.0,1.0,0.43,0.52
+Stroke,İnme geçmişi (0/1),0.04,0.2,0.0,0.0,1.0,0.03,0.09
+HeartDiseaseorAttack,Koroner kalp hastalığı / kalp krizi (0/1),0.09,0.29,0.0,0.0,1.0,0.07,0.22
+PhysActivity,Son 30 günde fiziksel aktivite (0/1),0.76,0.43,0.0,1.0,1.0,0.78,0.63
+Fruits,Günde ≥1 meyve (0/1),0.63,0.48,0.0,1.0,1.0,0.64,0.59
+Veggies,Günde ≥1 sebze (0/1),0.81,0.39,0.0,1.0,1.0,0.82,0.76
+HvyAlcoholConsump,Ağır alkol tüketimi (0/1),0.06,0.23,0.0,0.0,1.0,0.06,0.02
+AnyHealthcare,Sağlık sigortası var (0/1),0.95,0.22,0.0,1.0,1.0,0.95,0.96
+NoDocbcCost,Maliyet nedeniyle doktora gidememe (0/1),0.08,0.28,0.0,0.0,1.0,0.08,0.11
+GenHlth,Genel sağlık algısı (1=mükemmel … 5=kötü),2.51,1.07,1.0,2.0,5.0,2.39,3.29
+MentHlth,Son 30 günde ruh sağlığı kötü gün (0–30),3.18,7.41,0.0,0.0,30.0,2.98,4.46
+PhysHlth,Son 30 günde fiziksel sağlık kötü gün (0–30),4.24,8.72,0.0,0.0,30.0,3.64,7.95
+DiffWalk,Yürümekte / merdivende zorluk (0/1),0.17,0.37,0.0,0.0,1.0,0.14,0.37
+Sex,"Cinsiyet (0=kadın, 1=erkek)",0.44,0.5,0.0,0.0,1.0,0.43,0.48
+Age,Yaş grubu (1=18–24 … 13=80+),8.03,3.05,1.0,8.0,13.0,7.81,9.38
+Education,Eğitim düzeyi (1–6),5.05,0.99,1.0,5.0,6.0,5.1,4.75
+Income,Gelir düzeyi (1=<10.000$ … 8=≥75.000$),6.05,2.07,1.0,7.0,8.0,6.19,5.21

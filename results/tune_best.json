@@ -1,0 +1,31 @@
+{
+ "LGBM": {
+  "best_params": {
+   "model__colsample_bytree": 0.6258911479126821,
+   "model__learning_rate": 0.031423062259089654,
+   "model__min_child_samples": 20,
+   "model__n_estimators": 812,
+   "model__num_leaves": 15,
+   "model__reg_lambda": 9.794041506463566,
+   "model__subsample": 0.706712405710114
+  },
+  "best_roc_auc": 0.8313643252859485,
+  "pr_auc_at_best": 0.4376986024338764,
+  "minutes": 15.296896529197692
+ },
+ "XGB": {
+  "best_params": {
+   "model__colsample_bytree": 0.5156566462277793,
+   "model__gamma": 1.684569549189997,
+   "model__learning_rate": 0.028167878149748162,
+   "model__max_depth": 4,
+   "model__min_child_weight": 4,
+   "model__n_estimators": 469,
+   "model__reg_lambda": 0.8111253665497066,
+   "model__subsample": 0.7306163075223342
+  },
+  "best_roc_auc": 0.8314155494445347,
+  "pr_auc_at_best": 0.4366662058513775,
+  "minutes": 9.42935217221578
+ }
+}

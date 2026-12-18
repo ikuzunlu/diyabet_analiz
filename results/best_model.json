@@ -1,0 +1,54 @@
+{
+ "roc_auc": 0.8280078914734856,
+ "tn": 31035,
+ "fp": 12632,
+ "fn": 1456,
+ "tp": 5613,
+ "recall": 0.7940302730230584,
+ "precision": 0.3076459303918882,
+ "specificity": 0.7107197654979733,
+ "flagged_share": 0.35960659098076314,
+ "enrichment": 2.208052613433702,
+ "shap_top": [
+  {
+   "feature": "GenHlth",
+   "pay %": 20.966201232524327,
+   "yon_korelasyon": 0.9542892094191716
+  },
+  {
+   "feature": "HighBP",
+   "pay %": 14.481134327581522,
+   "yon_korelasyon": 0.994640742309083
+  },
+  {
+   "feature": "Age",
+   "pay %": 14.350217698003306,
+   "yon_korelasyon": 0.9385038931231686
+  },
+  {
+   "feature": "BMI",
+   "pay %": 13.546645581950553,
+   "yon_korelasyon": 0.9496387085660866
+  },
+  {
+   "feature": "HighChol",
+   "pay %": 9.787363154689183,
+   "yon_korelasyon": 0.984309383647822
+  },
+  {
+   "feature": "Income",
+   "pay %": 4.998759911172934,
+   "yon_korelasyon": -0.9342370023736368
+  },
+  {
+   "feature": "Sex",
+   "pay %": 4.812865585573711,
+   "yon_korelasyon": 0.9168119409079378
+  },
+  {
+   "feature": "CholCheck",
+   "pay %": 3.2308380668053465,
+   "yon_korelasyon": 0.9904434682987883
+  }
+ ]
+}
