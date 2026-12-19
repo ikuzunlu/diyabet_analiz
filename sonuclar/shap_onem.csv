@@ -1,0 +1,17 @@
+,pay %,yön,denetim
+GenHlth,22.2,risk ↑,✅
+Age,17.0,risk ↑,✅
+BMI,16.1,risk ↑,✅
+HighBP,16.0,risk ↑,✅
+HighChol,10.8,risk ↑,✅
+Income,5.8,risk ↓,✅
+Sex,5.1,risk ↑,✅
+HeartDiseaseorAttack,2.0,risk ↑,✅
+DiffWalk,1.8,risk ↑,✅
+Fruits,0.9,risk ↓,✅
+Stroke,0.7,risk ↑,✅
+PhysActivity,0.5,risk ↓,✅
+PhysHlth,0.4,risk ↑,✅
+Veggies,0.4,risk ↓,✅
+Smoker,0.1,risk ↑,✅
+NoDocbcCost,0.0,risk ↑,✅

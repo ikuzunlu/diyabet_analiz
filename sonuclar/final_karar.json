@@ -1,0 +1,43 @@
+{
+ "model": "LightGBM (sınıf ağırlıklı, ayarlı)",
+ "degiskenler": [
+  "HighBP",
+  "HighChol",
+  "BMI",
+  "Smoker",
+  "Stroke",
+  "HeartDiseaseorAttack",
+  "PhysActivity",
+  "Fruits",
+  "Veggies",
+  "NoDocbcCost",
+  "GenHlth",
+  "PhysHlth",
+  "DiffWalk",
+  "Sex",
+  "Age",
+  "Income"
+ ],
+ "cikarilan_gereksiz": [
+  "Education"
+ ],
+ "cikarilan_yaniltici": [
+  "HvyAlcoholConsump",
+  "CholCheck",
+  "MentHlth",
+  "AnyHealthcare"
+ ],
+ "dengeleme": "sınıf ağırlığı (class_weight='balanced')",
+ "ayar": {
+  "n_estimators": 812,
+  "learning_rate": 0.031423062259089654,
+  "num_leaves": 15,
+  "min_child_samples": 20,
+  "reg_lambda": 9.794041506463566,
+  "subsample": 0.706712405710114,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.6258911479126821
+ },
+ "cv_roc_auc": 0.8284,
+ "cv_roc_auc_21_degisken": 0.8314
+}

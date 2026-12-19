@@ -1,0 +1,141 @@
+{
+ "model": "LightGBM (sınıf ağırlıklı, ayarlı, yön kurallı, 16 değişken)",
+ "degiskenler": [
+  "HighBP",
+  "HighChol",
+  "BMI",
+  "Smoker",
+  "Stroke",
+  "HeartDiseaseorAttack",
+  "PhysActivity",
+  "Fruits",
+  "Veggies",
+  "NoDocbcCost",
+  "GenHlth",
+  "PhysHlth",
+  "DiffWalk",
+  "Sex",
+  "Age",
+  "Income"
+ ],
+ "egitim_satiri": 202944,
+ "test_satiri": 50736,
+ "test_roc_auc": 0.8230643447610164,
+ "genel_diyabet_orani": 0.13932907600126143,
+ "esik_tablosu": [
+  {
+   "esik": 0.05,
+   "teste_yonlendirilen": 0.8611439608956165,
+   "recall": 0.9958975809874098,
+   "precision": 0.1611315831635806
+  },
+  {
+   "esik": 0.1,
+   "teste_yonlendirilen": 0.7652357300536109,
+   "recall": 0.9852878766445041,
+   "precision": 0.1793947198969736
+  },
+  {
+   "esik": 0.15,
+   "teste_yonlendirilen": 0.6934918006937875,
+   "recall": 0.9710001414627246,
+   "precision": 0.1950831320164843
+  },
+  {
+   "esik": 0.2,
+   "teste_yonlendirilen": 0.6347563859981078,
+   "recall": 0.954731928136936,
+   "precision": 0.2095637323396988
+  },
+  {
+   "esik": 0.25,
+   "teste_yonlendirilen": 0.5829194260485652,
+   "recall": 0.937897863912859,
+   "precision": 0.22417582417582418
+  },
+  {
+   "esik": 0.3,
+   "teste_yonlendirilen": 0.5340783664459161,
+   "recall": 0.9156882161550431,
+   "precision": 0.2388825331217478
+  },
+  {
+   "esik": 0.35,
+   "teste_yonlendirilen": 0.49032245348470516,
+   "recall": 0.8913566275286462,
+   "precision": 0.25328616794629577
+  },
+  {
+   "esik": 0.4,
+   "teste_yonlendirilen": 0.44737464522232734,
+   "recall": 0.8634884707879473,
+   "precision": 0.2689223720151555
+  },
+  {
+   "esik": 0.45,
+   "teste_yonlendirilen": 0.40417060864080734,
+   "recall": 0.8305276559626539,
+   "precision": 0.28630644689359214
+  },
+  {
+   "esik": 0.5,
+   "teste_yonlendirilen": 0.36078918322295805,
+   "recall": 0.7868156740698826,
+   "precision": 0.3038514067194756
+  },
+  {
+   "esik": 0.55,
+   "teste_yonlendirilen": 0.31803847366761273,
+   "recall": 0.7399915122365257,
+   "precision": 0.32418195339613287
+  },
+  {
+   "esik": 0.6,
+   "teste_yonlendirilen": 0.2760958688111006,
+   "recall": 0.6839722733059839,
+   "precision": 0.34515990862364365
+  },
+  {
+   "esik": 0.65,
+   "teste_yonlendirilen": 0.2298368022705771,
+   "recall": 0.6167774791342481,
+   "precision": 0.3738958922905411
+  },
+  {
+   "esik": 0.7,
+   "teste_yonlendirilen": 0.18531220435193946,
+   "recall": 0.5333144716367237,
+   "precision": 0.4009785152095299
+  },
+  {
+   "esik": 0.75,
+   "teste_yonlendirilen": 0.13923052664774518,
+   "recall": 0.43471495260998727,
+   "precision": 0.43502265005662516
+  },
+  {
+   "esik": 0.8,
+   "teste_yonlendirilen": 0.09474534847051404,
+   "recall": 0.3225350120243316,
+   "precision": 0.4743083003952569
+  },
+  {
+   "esik": 0.85,
+   "teste_yonlendirilen": 0.051718700725323245,
+   "recall": 0.19564294808318008,
+   "precision": 0.5270579268292683
+  },
+  {
+   "esik": 0.9,
+   "teste_yonlendirilen": 0.017758593503626616,
+   "recall": 0.07879473758664592,
+   "precision": 0.6182019977802442
+  },
+  {
+   "esik": 0.95,
+   "teste_yonlendirilen": 0.0004730368968779565,
+   "recall": 0.0028292544914415053,
+   "precision": 0.8333333333333334
+  }
+ ]
+}
