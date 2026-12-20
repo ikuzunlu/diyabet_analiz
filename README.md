@@ -62,3 +62,8 @@ Gelir formda 3 grup olarak soruluyor (düşük / orta / yüksek); uygulama grupt
 
 Her yerde `random_state = 42` kullanıldı; notebook'lar baştan çalıştırıldığında aynı sonuçlar çıkar.
 Test seti Zeynep'in projesindekiyle birebir aynı, bu yüzden sonuçlar doğrudan karşılaştırılabilir.
+
+## Geliştirici Ekip
+
+- İbrahim Kadir Uzunlu - [@ikuzunlu](https://github.com/ikuzunlu)
+- Zeynep Metin - [@zeynepmetn](https://github.com/zeynepmetn)
